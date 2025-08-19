@@ -1,7 +1,7 @@
 on:
   schedule:
     - cron: '35 12 9,22 * *'
-  workflow_dispatch:
+  workflow_dispatch: null
 
 name: Cron continuous integration
 
@@ -10,7 +10,7 @@ permissions: {}
 jobs:
   markdown-link-check:
     if: github.repository_owner == 'davidlattimore'
-    runs-on: ubuntu-24.04
+    runs-on: puzl-ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,7 +22,7 @@ jobs:
 
   bump-nix:
     name: Update Nix lockfile
-    runs-on: ubuntu-24.04
+    runs-on: puzl-ubuntu-24.04
     permissions:
       contents: write
 
